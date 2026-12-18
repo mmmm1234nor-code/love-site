@@ -28,19 +28,19 @@ const CONFIG = {
   // هر خط = یه صفحه. type یا "photo" یا "video".
   // ترتیب خطوط همون ترتیب صفحه‌هاست. هر چند صفحه خواستی اضافه یا کم کن.
   album: [
-    { type: "photo", src: "images/photo1.jpg", caption: "اولین عکس ما" },
-    { type: "video", src: "video/video1.mp4", caption: "این لحظه رو یادته؟" },
-    { type: "photo", src: "images/photo2.jpg", caption: "یه روز قشنگ" },
-    { type: "video", src: "video/video2.mp4", caption: "یه خاطره‌ی قشنگ" },
-    { type: "photo", src: "images/photo3.jpg", caption: "سفر ما" },
-    { type: "video", src: "video/video3.mp4", caption: "با هم" },
-    { type: "photo", src: "images/photo4.jpg", caption: "خنده‌های تو" },
-    { type: "video", src: "video/video4.mp4", caption: "خنده‌های ما" },
-    { type: "photo", src: "images/photo5.jpg", caption: "یه شب خاص" },
-    { type: "video", src: "video/video5.mp4", caption: "یه روز یادموندنی" },
-    { type: "photo", src: "images/photo6.jpg", caption: "کنار هم" },
-    { type: "video", src: "video/video6.mp4", caption: "لحظه‌ی خاص" },
-    { type: "photo", src: "images/photo7.jpg", caption: "دوستت دارم" },
-    { type: "video", src: "video/video7.mp4", caption: "تا همیشه" }
+    { type: "photo", src: "images/photo1.jpg", caption: " دوست دارم" },
+    { type: "video", src: "video/video1.mp4", caption: "از لحظه‌ای که دیدمت" },
+    { type: "photo", src: "images/photo2.jpg", caption: "از وقتی که باهات حرف زدم" },
+    { type: "video", src: "video/video2.mp4", caption: "از وقتی که منتظر پیام‌هات موندم" },
+    { type: "photo", src: "images/photo3.jpg", caption: "از وقتی که بودنت آرومم کرد" },
+    { type: "video", src: "video/video3.mp4", caption: "از وقتی که بهت فکر کردم" },
+    { type: "photo", src: "images/photo4.jpg", caption: "از وقتی که دلم برات تنگ شد" },
+    { type: "video", src: "video/video4.mp4", caption: "از وقتی که خنده‌هات برام قشنگ شد" },
+    { type: "photo", src: "images/photo5.jpg", caption: "از وقتی که لبخندت حالمو خوب کرد" },
+    { type: "video", src: "video/video5.mp4", caption: "از وقتی که حضورت برام مهم شد" },
+    { type: "photo", src: "images/photo6.jpg", caption: "از وقتی که روزام با تو قشنگ‌تر شد" },
+    { type: "video", src: "video/video6.mp4", caption: "از وقتی که به بودنت عادت کردم" },
+    { type: "photo", src: "images/photo7.jpg", caption: "از وقتی که فهمیدم فرق داری" },
+    { type: "video", src: "video/video7.mp4", caption: "و از وقتی که فهمیدم دوست داشتنت انتخاب دلم نیست، حس قلبمه. ❤️" }
   ]
 };
