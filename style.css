@@ -1,0 +1,430 @@
+/* =====================================================
+   فونت‌ها (اگه خواستی عوض کنی، فقط همین دو خط رو تغییر بده):
+   --display : فونت عنوان‌ها و عددهای شمارنده  (لالزار)
+   --script  : فونت دست‌نویس برای جمله‌ها      (عارف رقعه)
+   ===================================================== */
+:root {
+  --display: "Lalezar", "Vazirmatn", sans-serif;
+  --script: "Aref Ruqaa", "Vazirmatn", serif;
+
+  --ink: #4a1236;
+  --soft: #8a5a7c;
+  --rose: #ff3f80;
+  --coral: #ff8a5c;
+  --petal: #ffd3e2;
+  --peach: #ffe4d2;
+  --lilac: #e3d2ff;
+  --paper: #fff5f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 2;
+  min-height: 100vh;
+}
+
+/* ========== پس‌زمینه‌ی زنده ========== */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    var(--bg-img, linear-gradient(transparent, transparent)) center / cover no-repeat,
+    linear-gradient(125deg, #ffd9e8, #ffe6d6 30%, #f1dcff 62%, #ffd3e2 100%);
+  background-size: cover, 300% 300%;
+  animation: flow 22s ease-in-out infinite alternate;
+}
+
+@keyframes flow {
+  from { background-position: center, 0% 40%; }
+  to   { background-position: center, 100% 60%; }
+}
+
+.veil { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+body.has-bg .veil { background: rgba(255, 240, 246, .6); }
+
+/* قلب خطی بزرگ پشت صفحه */
+.bg-heart {
+  position: fixed;
+  z-index: -1;
+  width: min(78vmin, 560px);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  fill: rgba(255, 63, 128, .05);
+  stroke: var(--rose);
+  stroke-width: .6;
+  opacity: .35;
+  pointer-events: none;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+
+/* قلب‌های شناور */
+.hearts {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -60px;
+  color: var(--rose);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0) rotate(-10deg); opacity: 0; }
+  10%  { opacity: var(--o, .4); }
+  90%  { opacity: var(--o, .4); }
+  100% { transform: translateY(-118vh) rotate(25deg); opacity: 0; }
+}
+
+/* ========== بالای صفحه ========== */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.25rem;
+}
+
+.names {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  color: var(--ink);
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.heart {
+  color: var(--rose);
+  display: inline-block;
+  animation: beat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(255, 63, 128, .5));
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.4); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 9vw, 4.6rem);
+  line-height: 1.5;
+  margin: .2rem 0 1.8rem;
+  color: var(--ink);
+}
+
+/* ========== شمارنده ========== */
+.counter { display: flex; justify-content: center; align-items: flex-start; }
+
+.counter > div {
+  padding: 0 clamp(.5rem, 2.6vw, 2rem);
+  min-width: 4rem;
+  position: relative;
+}
+
+/* قلب کوچک بین عددها */
+.counter > div + div::before {
+  content: "♥";
+  position: absolute;
+  inset-inline-start: -.45rem;
+  top: 28%;
+  font-size: .9rem;
+  color: var(--rose);
+  opacity: .55;
+}
+
+.counter b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 14vw, 8rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(160deg, var(--rose), var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 22px rgba(255, 63, 128, .32));
+}
+
+.counter span {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+  color: var(--ink);
+}
+
+.totals {
+  margin-top: 1.6rem;
+  font-family: var(--script);
+  font-size: clamp(1.05rem, 3.4vw, 1.4rem);
+  color: var(--soft);
+  max-width: 34rem;
+  line-height: 2;
+}
+
+.scroll {
+  margin-top: 2.4rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--rose);
+  text-decoration: none;
+  padding: .1rem 1.4rem .3rem;
+  border: 2px solid var(--rose);
+  border-radius: 999px;
+  transition: background .25s, color .25s;
+}
+.scroll:hover, .scroll:focus-visible { background: var(--rose); color: #fff; outline: none; }
+
+/* ========== لحظه‌های ما ========== */
+main { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+
+.moments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.moment { text-align: center; padding: 2rem 0; }
+
+.moment h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--rose);
+  margin-top: 1.8rem;
+  line-height: 1.6;
+}
+
+.moment .big {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: var(--ink);
+  margin-top: .1rem;
+}
+
+.moment .small {
+  font-family: var(--script);
+  font-size: 1.25rem;
+  color: var(--soft);
+  max-width: 24rem;
+  margin: .4rem auto 0;
+}
+
+/* قاب طاقی عکس با دو حلقه */
+.arch {
+  width: min(100%, 17rem);
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 1rem 1rem;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, .75),
+    0 0 0 8px rgba(255, 63, 128, .45),
+    0 24px 60px rgba(255, 63, 128, .28);
+}
+
+.photo { position: relative; background: rgba(255, 255, 255, .55); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* وقتی عکس هنوز نذاشتی */
+.missing img, .missing video { display: none; }
+.missing::after {
+  content: "عکس شما اینجا";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--script);
+  font-size: 1.3rem;
+  color: var(--soft);
+  border: 2px dashed rgba(255, 63, 128, .5);
+  border-radius: inherit;
+}
+
+/* دکمه‌ی آلبوم */
+.album-cta { text-align: center; padding: 3rem 0 1rem; }
+
+.album-btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose), var(--coral));
+  padding: .1rem 3.4rem .35rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(255, 63, 128, .45);
+  animation: glow 2.6s ease-in-out infinite;
+  transition: transform .25s;
+}
+.album-btn:hover, .album-btn:focus-visible { transform: translateY(-4px) scale(1.04); outline: none; }
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 12px 34px rgba(255, 63, 128, .4); }
+  50%      { box-shadow: 0 16px 48px rgba(255, 63, 128, .7); }
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  font-family: var(--script);
+  font-size: 1.2rem;
+  color: var(--soft);
+}
+
+/* ========== صفحه‌ی آلبوم ========== */
+.album {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.album-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: .5rem 0;
+}
+
+.album-top h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--rose);
+  line-height: 1.5;
+}
+
+.back {
+  position: absolute;
+  inset-inline-start: 0;
+  font-family: var(--script);
+  font-size: 1.15rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.page {
+  width: 100%;
+  text-align: center;
+  animation: pageIn .5s ease;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 4 / 5;
+  max-height: 62vh;
+  margin: 0 auto;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .6);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, .8),
+    0 0 0 8px rgba(255, 63, 128, .4),
+    0 26px 64px rgba(255, 63, 128, .28);
+}
+
+.frame img, .frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+.frame video { object-fit: contain; }
+
+.page .caption {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--ink);
+  margin-top: 1.4rem;
+  line-height: 1.7;
+}
+
+.empty { font-family: var(--script); font-size: 1.3rem; color: var(--soft); }
+
+/* دکمه‌های پایین آلبوم */
+.album-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8rem 0 1.2rem;
+}
+
+.album-nav button {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--rose);
+  background: rgba(255, 255, 255, .7);
+  border: 2px solid var(--rose);
+  border-radius: 999px;
+  padding: 0 1.6rem .2rem;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.album-nav button:hover:not(:disabled),
+.album-nav button:focus-visible { background: var(--rose); color: #fff; transform: translateY(-2px); outline: none; }
+.album-nav button:disabled { opacity: .3; cursor: default; }
+
+#pageInfo { font-family: var(--script); font-weight: 700; font-size: 1.25rem; color: var(--soft); }
+
+/* ========== موبایل ========== */
+@media (max-width: 720px) {
+  .moments { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg, .bg-heart, .heart, .page, .album-btn { animation: none; }
+  html { scroll-behavior: auto; }
+}

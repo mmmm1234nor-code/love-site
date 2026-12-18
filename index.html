@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داستان ما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Vazirmatn:wght@200;300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+  <!-- پس‌زمینه‌ی مینیمال -->
+  <div class="bg" id="bg"></div>
+  <div class="veil"></div>
+  <svg class="bg-heart" viewBox="0 0 100 90" aria-hidden="true">
+    <path d="M50 84 C10 56 2 34 2 24 C2 11 12 3 24 3 C35 3 44 9 50 19 C56 9 65 3 76 3 C88 3 98 11 98 24 C98 34 90 56 50 84 Z"/>
+  </svg>
+
+  <!-- بالای صفحه: شمارنده -->
+  <header class="hero">
+    <p class="names"><span id="name1"></span><span class="heart">♥</span><span id="name2"></span></p>
+    <h1>این‌قدر با هم بودیم</h1>
+
+    <div class="counter">
+      <div><b id="cDays">۰</b><span>روز</span></div>
+      <div><b id="cHours">۰</b><span>ساعت</span></div>
+      <div><b id="cMinutes">۰</b><span>دقیقه</span></div>
+      <div><b id="cSeconds">۰</b><span>ثانیه</span></div>
+    </div>
+
+    <p class="totals" id="totals"></p>
+    <a class="scroll" href="#story">داستان ما</a>
+  </header>
+
+  <main id="story">
+    <div class="moments">
+      <!-- روزی که آشنا شدیم -->
+      <section class="moment">
+        <figure class="arch photo" id="meetPhotoBox">
+          <img id="meetPhoto" alt="روزی که آشنا شدیم">
+        </figure>
+        <h2>روزی که آشنا شدیم</h2>
+        <p class="big" id="meetDay"></p>
+        <p class="small" id="meetStory"></p>
+      </section>
+
+      <!-- اولین جایی که رفتیم -->
+      <section class="moment">
+        <figure class="arch photo" id="placePhotoBox">
+          <img id="placePhoto" alt="اولین جایی که با هم رفتیم">
+        </figure>
+        <h2>اولین جایی که با هم رفتیم</h2>
+        <p class="big" id="placeName"></p>
+        <p class="small" id="placeStory"></p>
+      </section>
+    </div>
+
+    <div class="album-cta">
+      <a class="album-btn" href="album.html">آلبوم من</a>
+    </div>
+  </main>
+
+  <footer>ساخته شده با عشق ♥</footer>
+
+  <script src="config.js"></script>
+  <script src="hearts.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
